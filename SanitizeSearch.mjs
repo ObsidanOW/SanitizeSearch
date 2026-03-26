@@ -3,7 +3,7 @@ function SanitizeSearch(req,res,next){
         console.log("querytype", typeof(req.query.search));
 const Lowercase = req.query.search.toLowerCase();
 
-const RegularExpression = /[^a-zA-Z0-9]/g
+const RegularExpression = /[^a-zA-Z0-9 ]/g
 const NormalCharacters = Lowercase.replace(RegularExpression, "");
 
 req.Sanitized = NormalCharacters;
